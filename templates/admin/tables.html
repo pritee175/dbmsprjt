@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Database Tables{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-4">Database Tables</h2>
+  <div class="row">
+    {% for table in tables %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ table }}</h5>
+          <a href="{{ url_for('admin.view_table_data', table_name=table) }}" class="btn btn-primary btn-sm">View Data</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Pending Loans{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Pending Applications</h3>
+  <a href="{{ url_for('officer.dashboard') }}" class="btn btn-sm btn-outline-secondary">Officer Dashboard</a>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr><th>ID</th><th>Borrower</th><th>Amount</th><th>Term</th><th>Rate</th><th>Type</th><th class="text-end">Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for l in loans %}
+        <tr>
+          <td>#{{ l.loan_id }}</td>
+          <td>{{ l.name }}</td>
+          <td>₹ {{ '%.2f'|format(l.principal) }}</td>
+          <td>{{ l.term_months }} mo</td>
+          <td>{{ '%.2f'|format(l.interest_rate) }}%</td>
+          <td><span class="badge text-bg-info">{{ l.loan_type }}</span></td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('officer.approve', loan_id=l.loan_id) }}" class="d-inline">
+              <button class="btn btn-sm btn-success">Approve</button>
+            </form>
+            <form method="post" action="{{ url_for('officer.reject', loan_id=l.loan_id) }}" class="d-inline ms-1">
+              <button class="btn btn-sm btn-outline-danger">Reject</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No pending applications</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+
+

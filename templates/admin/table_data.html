@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ table_name }} - Data{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Table: {{ table_name }}</h2>
+    <a href="{{ url_for('admin.view_tables') }}" class="btn btn-secondary">Back to Tables</a>
+  </div>
+  
+  {% if rows %}
+  <div class="alert alert-info">
+    Total Records: <strong>{{ rows|length }}</strong>
+  </div>
+  
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+      <thead class="table-dark">
+        <tr>
+          {% for column in columns %}
+          <th>{{ column }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for column in columns %}
+          <td>{{ row[column] }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-warning">
+    No data found in this table.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

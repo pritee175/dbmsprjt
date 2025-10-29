@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Repayment Schedule{% endblock %}
+{% block content %}
+<h3 class="mb-3">Repayment Schedule</h3>
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead>
+        <tr><th>#</th><th>Due Date</th><th>Amount Due</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for s in schedule %}
+        <tr>
+          <td>{{ s.schedule_id }}</td>
+          <td>{{ s.due_date }}</td>
+          <td>{{ s.emi_amount }}</td>
+          <td>{{ s.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Officer Dashboard{% endblock %}
+{% block content %}
+<div class="rounded-3 overflow-hidden mb-4" style="background:url('https://images.unsplash.com/photo-1553729784-e91953dec042?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;">
+  <div class="p-4" style="backdrop-filter: blur(2px); background: rgba(0,0,0,0.35);">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="text-white mb-1">Loan Officer Workspace</h3>
+        <div class="text-white-50">Review applications and track approvals</div>
+      </div>
+      <a href="{{ url_for('officer.pending') }}" class="btn btn-light btn-sm">View Pending Only</a>
+    </div>
+  </div>
+  </div>
+
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Pending Applications</strong>
+        <span class="badge text-bg-warning">{{ pending_loans|length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr><th>ID</th><th>Borrower</th><th>Amount</th><th>Term</th><th>Rate</th><th>Type</th><th class="text-end">Actions</th></tr>
+          </thead>
+          <tbody>
+            {% for l in pending_loans %}
+            <tr>
+              <td>#{{ l.loan_id }}</td>
+              <td>{{ l.name }}</td>
+              <td>₹ {{ '%.2f'|format(l.principal) }}</td>
+              <td>{{ l.term_months }} mo</td>
+              <td>{{ '%.2f'|format(l.interest_rate) }}%</td>
+              <td><span class="badge text-bg-info">{{ l.loan_type }}</span></td>
+              <td class="text-end">
+                <form method="post" action="{{ url_for('officer.approve', loan_id=l.loan_id) }}" class="d-inline">
+                  <button class="btn btn-sm btn-success">Approve</button>
+                </form>
+                <form method="post" action="{{ url_for('officer.reject', loan_id=l.loan_id) }}" class="d-inline ms-1">
+                  <button class="btn btn-sm btn-outline-danger">Reject</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No pending applications</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Approved – Awaiting Disbursement</strong>
+        <span class="badge text-bg-primary">{{ approved_loans|length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr><th>ID</th><th>Borrower</th><th>Amount</th><th>Term</th><th>Rate</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {% for l in approved_loans %}
+            <tr>
+              <td>#{{ l.loan_id }}</td>
+              <td>{{ l.name }}</td>
+              <td>₹ {{ '%.2f'|format(l.principal) }}</td>
+              <td>{{ l.term_months }} mo</td>
+              <td>{{ '%.2f'|format(l.interest_rate) }}%</td>
+              <td><span class="badge text-bg-info">{{ l.loan_type }}</span></td>
+              <td><span class="badge text-bg-success">{{ l.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No approved loans waiting</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

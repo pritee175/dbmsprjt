@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Disburse Loans{% endblock %}
+{% block content %}
+<h3 class="mb-3">Approved Loans to Disburse</h3>
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table mb-0 align-middle">
+      <thead>
+        <tr><th>ID</th><th>Borrower</th><th>Amount</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for l in loans %}
+        <tr>
+          <td>{{ l.loan_id }}</td>
+          <td>{{ l.name }}</td>
+          <td>{{ l.principal }}</td>
+          <td>{{ l.status }}</td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('disbursement.release', loan_id=l.loan_id) }}" class="d-inline">
+              <button class="btn btn-sm btn-primary">Release</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 d-flex justify-content-between align-items-center">
+    <h3>Overdue EMIs</h3>
+    <form method="post" action="{{ url_for('admin.run_maintenance') }}">
+      <button class="btn btn-sm btn-outline-primary">Run Maintenance</button>
+    </form>
+    <div class="card"><div class="card-body p-0">
+      <table class="table mb-0">
+        <thead><tr><th>Loan</th><th>Borrower</th><th>Inst#</th><th>Due Date</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for r in overdue %}
+          <tr>
+            <td>{{ r.loan_id }}</td>
+            <td>{{ r.name }}</td>
+            <td>{{ r.schedule_id }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>{{ r.emi_amount }}</td>
+            <td>{{ r.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <h3>Outstanding Loans</h3>
+    <div class="card"><div class="card-body p-0">
+      <table class="table mb-0">
+        <thead><tr><th>ID</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for o in outstanding %}
+          <tr><td>{{ o.loan_id }}</td><td>{{ o.principal }}</td><td>{{ o.status }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <h3>Penalties</h3>
+    <div class="card"><div class="card-body p-0">
+      <table class="table mb-0">
+        <thead><tr><th>ID</th><th>Loan</th><th>Amount</th><th>Reason</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for p in penalties %}
+          <tr><td>{{ p.penalty_id }}</td><td>{{ p.loan_id }}</td><td>{{ p.penalty_amount }}</td><td>{{ p.reason }}</td><td>{{ p.applied_date }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="col-12">
+    <h3>Closed Loans</h3>
+    <div class="card"><div class="card-body p-0">
+      <table class="table mb-0">
+        <thead><tr><th>ID</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for c in closed %}
+          <tr><td>{{ c.loan_id }}</td><td>{{ c.principal }}</td><td>{{ c.status }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+
+

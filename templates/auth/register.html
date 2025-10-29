@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="mb-3">Create Account</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input class="form-control" type="text" name="full_name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input class="form-control" type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit phone number" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Register As</label>
+            <select class="form-select" name="role" required>
+              <option value="BORROWER" selected>Borrower</option>
+              <option value="LOAN_OFFICER">Loan Officer</option>
+              <option value="DISBURSEMENT_OFFICER">Disbursement Officer</option>
+              <option value="ACCOUNTANT">Accountant</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required>
+          </div>
+          <button class="btn btn-success w-100" type="submit">Register</button>
+        </form>
+        <div class="text-center mt-3">
+          <a href="{{ url_for('auth.login') }}">Back to login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
