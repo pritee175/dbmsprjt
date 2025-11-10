@@ -1,0 +1,706 @@
+{
+  "timestamp": "2025-11-03T19:35:41.648059",
+  "database": "loan_management",
+  "tables": {
+    "borrowers": {
+      "columns": [
+        {
+          "name": "borrower_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "int",
+          "null": "YES",
+          "key": "UNI",
+          "default": null
+        },
+        {
+          "name": "phone",
+          "type": "varchar(15)",
+          "null": "NO",
+          "key": "UNI",
+          "default": null
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "row_count": 5,
+      "size_mb": 0.06,
+      "sample_data": [
+        [
+          1,
+          1,
+          "7058851829",
+          null,
+          "2025-10-30 22:26:45"
+        ],
+        [
+          2,
+          7,
+          "9876543210",
+          null,
+          "2025-11-01 20:25:34"
+        ],
+        [
+          3,
+          8,
+          "9876543211",
+          null,
+          "2025-11-01 20:25:34"
+        ]
+      ]
+    },
+    "ledger": {
+      "columns": [
+        {
+          "name": "ledger_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "loan_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "borrower_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "entry_type",
+          "type": "enum('DISBURSEMENT','REPAYMENT','PENALTY')",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "entry_date",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "remarks",
+          "type": "varchar(255)",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "transaction_id",
+          "type": "int",
+          "null": "YES",
+          "key": "",
+          "default": null
+        }
+      ],
+      "row_count": 7,
+      "size_mb": 0.05,
+      "sample_data": [
+        [
+          1,
+          1,
+          1,
+          "DISBURSEMENT",
+          "100000.00",
+          "2025-11-01 18:29:01",
+          "Loan disbursed",
+          null
+        ],
+        [
+          2,
+          6,
+          5,
+          "DISBURSEMENT",
+          "75000.00",
+          "2025-10-25 20:25:34",
+          "Loan disbursed",
+          null
+        ],
+        [
+          3,
+          6,
+          5,
+          "REPAYMENT",
+          "7000.00",
+          "2025-09-25 20:25:34",
+          "EMI #1 payment",
+          null
+        ]
+      ]
+    },
+    "loan_documents": {
+      "columns": [
+        {
+          "name": "document_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "loan_id",
+          "type": "int",
+          "null": "NO",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "file_name",
+          "type": "varchar(255)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "file_path",
+          "type": "varchar(255)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "content_type",
+          "type": "varchar(100)",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "uploaded_at",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "row_count": 12,
+      "size_mb": 0.03,
+      "sample_data": [
+        [
+          1,
+          3,
+          "aadhar_card.pdf",
+          "/static/uploads/loan_3_aadhar_card.pdf",
+          "application/pdf",
+          "2025-11-01 20:25:34"
+        ],
+        [
+          2,
+          3,
+          "pan_card.pdf",
+          "/static/uploads/loan_3_pan_card.pdf",
+          "application/pdf",
+          "2025-11-01 20:25:34"
+        ],
+        [
+          3,
+          3,
+          "salary_slip.pdf",
+          "/static/uploads/loan_3_salary_slip.pdf",
+          "application/pdf",
+          "2025-11-01 20:25:34"
+        ]
+      ]
+    },
+    "loans": {
+      "columns": [
+        {
+          "name": "loan_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "borrower_id",
+          "type": "int",
+          "null": "NO",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "principal",
+          "type": "decimal(12,2)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "interest_rate",
+          "type": "decimal(5,2)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "term_months",
+          "type": "int",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "loan_type",
+          "type": "enum('SIMPLE','COMPOUND')",
+          "null": "YES",
+          "key": "",
+          "default": "SIMPLE"
+        },
+        {
+          "name": "status",
+          "type": "enum('APPLIED','APPROVED','REJECTED','DISBURSED','CLOSED')",
+          "null": "YES",
+          "key": "MUL",
+          "default": "APPLIED"
+        },
+        {
+          "name": "disbursement_date",
+          "type": "date",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "officer_notes",
+          "type": "text",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "rejection_reason",
+          "type": "text",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "reviewed_by",
+          "type": "int",
+          "null": "YES",
+          "key": "",
+          "default": null
+        }
+      ],
+      "row_count": 10,
+      "size_mb": 0.05,
+      "sample_data": [
+        [
+          1,
+          1,
+          "100000.00",
+          "12.00",
+          12,
+          "COMPOUND",
+          "DISBURSED",
+          "2025-11-01",
+          "2025-10-30 22:27:20",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          2,
+          1,
+          "100000.00",
+          "12.00",
+          10,
+          "SIMPLE",
+          "APPLIED",
+          null,
+          "2025-11-01 20:18:08",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          3,
+          2,
+          "100000.00",
+          "10.50",
+          12,
+          "COMPOUND",
+          "DISBURSED",
+          "2025-11-02",
+          "2025-11-01 18:25:34",
+          "",
+          null,
+          "2025-11-02 12:53:43",
+          11
+        ]
+      ]
+    },
+    "penalties": {
+      "columns": [
+        {
+          "name": "penalty_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "schedule_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "loan_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "penalty_amount",
+          "type": "decimal(12,2)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "applied_date",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "reason",
+          "type": "varchar(255)",
+          "null": "YES",
+          "key": "",
+          "default": null
+        }
+      ],
+      "row_count": 0,
+      "size_mb": 0.05,
+      "sample_data": []
+    },
+    "repayment_schedule": {
+      "columns": [
+        {
+          "name": "schedule_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "loan_id",
+          "type": "int",
+          "null": "NO",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "emi_amount",
+          "type": "decimal(12,2)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "principal_component",
+          "type": "decimal(12,2)",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "interest_component",
+          "type": "decimal(12,2)",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "outstanding_principal",
+          "type": "decimal(12,2)",
+          "null": "YES",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "enum('PENDING','PAID','LATE')",
+          "null": "YES",
+          "key": "MUL",
+          "default": "PENDING"
+        },
+        {
+          "name": "paid_date",
+          "type": "date",
+          "null": "YES",
+          "key": "",
+          "default": null
+        }
+      ],
+      "row_count": 78,
+      "size_mb": 0.05,
+      "sample_data": [
+        [
+          1,
+          1,
+          "2025-12-01",
+          "8884.88",
+          null,
+          null,
+          null,
+          "PENDING",
+          null
+        ],
+        [
+          2,
+          1,
+          "2026-01-01",
+          "8884.88",
+          null,
+          null,
+          null,
+          "PENDING",
+          null
+        ],
+        [
+          3,
+          1,
+          "2026-02-01",
+          "8884.88",
+          null,
+          null,
+          null,
+          "PENDING",
+          null
+        ]
+      ]
+    },
+    "repayments": {
+      "columns": [
+        {
+          "name": "repayment_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "schedule_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "loan_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "amount_paid",
+          "type": "decimal(12,2)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "payment_date",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "payment_mode",
+          "type": "enum('CASH','ONLINE','BANK_TRANSFER')",
+          "null": "YES",
+          "key": "",
+          "default": "CASH"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "row_count": 0,
+      "size_mb": 0.05,
+      "sample_data": []
+    },
+    "roles": {
+      "columns": [
+        {
+          "name": "role_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "role_name",
+          "type": "enum('BORROWER','LOAN_OFFICER','DISBURSEMENT_OFFICER','ACCOUNTANT','ADMIN')",
+          "null": "NO",
+          "key": "UNI",
+          "default": null
+        }
+      ],
+      "row_count": 5,
+      "size_mb": 0.03,
+      "sample_data": [
+        [
+          1,
+          "BORROWER"
+        ],
+        [
+          2,
+          "LOAN_OFFICER"
+        ],
+        [
+          3,
+          "DISBURSEMENT_OFFICER"
+        ]
+      ]
+    },
+    "users": {
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "int",
+          "null": "NO",
+          "key": "PRI",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(100)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "varchar(100)",
+          "null": "NO",
+          "key": "UNI",
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "varchar(255)",
+          "null": "NO",
+          "key": "",
+          "default": null
+        },
+        {
+          "name": "role_id",
+          "type": "int",
+          "null": "YES",
+          "key": "MUL",
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "null": "YES",
+          "key": "",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "row_count": 12,
+      "size_mb": 0.06,
+      "sample_data": [
+        [
+          1,
+          "pritee karpe",
+          "pritee.karpe@cumminscollege.in",
+          "scrypt:32768:8:1$ijXeRttjlUzOXmkm$9ad34e97c7204da78aacead9de9cc7c99872790e156d6b15513acf8d8a189ca4b4db29dbac955d497579174301ed5e5651cb25945f8676393132eab4d00a6b44",
+          1,
+          "2025-10-30 22:26:45"
+        ],
+        [
+          4,
+          "chintu",
+          "karpepritee71@gmail.com",
+          "scrypt:32768:8:1$5exxyXQn1MHoa1cZ$b5f8f61c4da20eff6861e5a216808427424a3c3a16a3e9d131f808d8e1975b7a5080bd5321c91e06df10a988e193506747fab0745d5b4abc318f9ed0b1f275a9",
+          3,
+          "2025-11-01 18:27:03"
+        ],
+        [
+          5,
+          "john",
+          "karpepritam5@gmail.com",
+          "scrypt:32768:8:1$T8nGR0LpGaIpvLqw$8524a86a20b464dff6093c1438441dcf8d618eef60718ee993ccaa69ff2a2eedc381cfe9e25b8f8d6b0187603906908ab5f8fc8c1aeff592c562d044fb265d59",
+          2,
+          "2025-11-01 18:28:04"
+        ]
+      ]
+    }
+  },
+  "summary": {
+    "total_tables": 9,
+    "total_rows": 129,
+    "total_size_mb": 0.43,
+    "tables_with_data": 7,
+    "empty_tables": 2
+  }
+}

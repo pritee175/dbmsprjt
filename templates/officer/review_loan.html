@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% block title %}Review Loan Application #{{ loan.loan_id }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('officer.dashboard') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<!-- Header -->
+<div class="card shadow-lg mb-4" style="border-left: 5px solid var(--primary);">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h3 class="mb-1"><i class="bi bi-file-text"></i> Loan Application Review</h3>
+                <p class="text-muted mb-0">Application ID: <strong>#{{ loan.loan_id }}</strong> | Submitted: {{ loan.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="badge bg-warning" style="font-size: 1.1rem; padding: 0.5rem 1rem;">
+                    <i class="bi bi-hourglass-split"></i> PENDING REVIEW
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left Column: Customer & Loan Details -->
+    <div class="col-md-8">
+        
+        <!-- Customer Information -->
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person-circle"></i> Customer Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Full Name</label>
+                        <p class="fw-bold mb-0">{{ loan.name }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Customer ID</label>
+                        <p class="fw-bold mb-0">#{{ loan.user_id }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Email Address</label>
+                        <p class="mb-0"><i class="bi bi-envelope"></i> {{ loan.email }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Phone Number</label>
+                        <p class="mb-0"><i class="bi bi-telephone"></i> {{ loan.phone if loan.phone else 'Not provided' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Details -->
+        <div class="card shadow mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-cash-stack"></i> Loan Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Requested Amount</label>
+                        <h4 class="text-success mb-0">₹{{ '{:,.2f}'.format(loan.principal) }}</h4>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Loan Tenure</label>
+                        <h4 class="mb-0">{{ loan.term_months }} Months</h4>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Interest Rate (p.a.)</label>
+                        <p class="fw-bold mb-0">{{ '{:.2f}'.format(loan.interest_rate) }}%</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Interest Type</label>
+                        <p class="fw-bold mb-0">
+                            {% if loan.loan_type == 'SIMPLE' %}
+                                <span class="badge bg-info">Simple Interest</span>
+                            {% else %}
+                                <span class="badge bg-primary">Compound Interest</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- EMI Calculation -->
+                <h6 class="mb-3"><i class="bi bi-calculator"></i> Repayment Calculation</h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded text-center">
+                            <small class="text-muted">Monthly EMI</small>
+                            <h5 class="text-primary mb-0">₹{{ '{:,.2f}'.format(loan.emi_amount) }}</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded text-center">
+                            <small class="text-muted">Total Interest</small>
+                            <h5 class="text-warning mb-0">₹{{ '{:,.2f}'.format(loan.total_interest) }}</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded text-center">
+                            <small class="text-muted">Total Repayable</small>
+                            <h5 class="text-success mb-0">₹{{ '{:,.2f}'.format(loan.total_amount) }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Verification -->
+        <div class="card shadow mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-check"></i> Document Verification</h5>
+            </div>
+            <div class="card-body">
+                {% if documents %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Document Name</th>
+                                    <th>Uploaded On</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doc in documents %}
+                                <tr>
+                                    <td>
+                                        <i class="bi bi-file-earmark-pdf text-danger"></i> 
+                                        {{ doc.file_name }}
+                                    </td>
+                                    <td>{{ doc.uploaded_at.strftime('%d %b %Y') }}</td>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" 
+                                                   id="doc_{{ doc.document_id }}" checked>
+                                            <label class="form-check-label text-success" for="doc_{{ doc.document_id }}">
+                                                <i class="bi bi-check-circle-fill"></i> Verified
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="/{{ doc.file_path }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                                            <i class="bi bi-download"></i> View/Download
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> No documents uploaded by the customer.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: Action Panel -->
+    <div class="col-md-4">
+        
+        <!-- Approval Action -->
+        <div class="card shadow mb-4 border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-check-circle"></i> Approve Loan</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('officer.approve', loan_id=loan.loan_id) }}" 
+                      onsubmit="return confirm('Are you sure you want to APPROVE this loan application?');">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Officer Notes (Optional)</label>
+                        <textarea class="form-control" name="officer_notes" rows="4" 
+                                  placeholder="Add any notes about this approval...&#10;&#10;Example:&#10;- All documents verified&#10;- Credit score: Good&#10;- Income: Stable"></textarea>
+                        <small class="text-muted">These notes will be saved for audit purposes</small>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <strong><i class="bi bi-info-circle"></i> Approval Summary:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Customer will receive ₹{{ '{:,.0f}'.format(loan.principal) }}</li>
+                            <li>{{ loan.term_months }}-month repayment schedule will be generated</li>
+                            <li>Monthly EMI: ₹{{ '{:,.2f}'.format(loan.emi_amount) }}</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 btn-lg">
+                        <i class="bi bi-check-circle-fill"></i> Approve Loan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rejection Action -->
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-x-circle"></i> Reject Loan</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('officer.reject', loan_id=loan.loan_id) }}" 
+                      onsubmit="return confirm('Are you sure you want to REJECT this loan application?');">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-danger">
+                            Rejection Reason <span class="text-danger">*</span>
+                        </label>
+                        <textarea class="form-control" name="rejection_reason" rows="5" 
+                                  placeholder="Enter detailed reason for rejection (Required)&#10;&#10;Common reasons:&#10;- Insufficient income&#10;- Poor credit history&#10;- Incomplete documentation&#10;- High existing debt burden" 
+                                  required></textarea>
+                        <small class="text-muted">Customer will be notified with this reason</small>
+                    </div>
+
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i> 
+                        <strong>Note:</strong> This action cannot be undone. Customer will be informed of the rejection.
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 btn-lg">
+                        <i class="bi bi-x-circle-fill"></i> Reject Loan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Risk Assessment (Optional) -->
+<div class="card shadow mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-shield-check"></i> Risk Assessment Checklist</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Verification Checklist:</h6>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="check1" checked>
+                    <label class="form-check-label" for="check1">
+                        Identity verification completed
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="check2" checked>
+                    <label class="form-check-label" for="check2">
+                        Income proof verified
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="check3" checked>
+                    <label class="form-check-label" for="check3">
+                        Address proof verified
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="check4">
+                    <label class="form-check-label" for="check4">
+                        Credit score checked
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h6>Risk Factors:</h6>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="risk1">
+                    <label class="form-check-label" for="risk1">
+                        No existing defaults
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="risk2">
+                    <label class="form-check-label" for="risk2">
+                        Stable employment history
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="risk3">
+                    <label class="form-check-label" for="risk3">
+                        Adequate income for EMI
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="risk4">
+                    <label class="form-check-label" for="risk4">
+                        Low debt-to-income ratio
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-check-input:checked {
+    background-color: var(--success);
+    border-color: var(--success);
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{
+  "timestamp": "2025-11-03T19:33:26.282019",
+  "original_state": {
+    "tables": 11,
+    "size_mb": 0.52,
+    "total_rows": 129
+  },
+  "optimized_state": {
+    "tables": 9,
+    "size_mb": 0.43000000000000005,
+    "space_saved_mb": 0.09,
+    "space_reduction_percent": 17.3
+  },
+  "cleanup_items": {
+    "tables_to_drop": [
+      "transaction_log",
+      "vw_transaction_stats"
+    ],
+    "columns_to_drop": {
+      "borrowers": [
+        "dob"
+      ]
+    },
+    "total_unnecessary_columns": 1
+  },
+  "feature_alignment": {
+    "users": "User Authentication & Management",
+    "roles": "Role-Based Access Control",
+    "borrowers": "Borrower Profile Management",
+    "loans": "Loan Application & Lifecycle",
+    "loan_documents": "Document Upload & Storage",
+    "repayment_schedule": "EMI Schedule Generation",
+    "repayments": "Payment Processing & Tracking",
+    "penalties": "Late Payment Management",
+    "ledger": "Financial Transaction Ledger"
+  },
+  "recommendations": [
+    {
+      "type": "DROP_TABLES",
+      "action": "Drop unnecessary tables: transaction_log, vw_transaction_stats",
+      "impact": "Remove unused database objects",
+      "priority": "HIGH"
+    },
+    {
+      "type": "DROP_EMPTY_TABLES",
+      "action": "Drop empty unnecessary tables: transaction_log, vw_transaction_stats",
+      "impact": "Clean up empty unused tables",
+      "priority": "MEDIUM"
+    },
+    {
+      "type": "KEEP_EMPTY_REQUIRED",
+      "action": "Keep empty required tables: penalties, repayments",
+      "impact": "These are needed for application functionality",
+      "priority": "INFO"
+    },
+    {
+      "type": "DROP_COLUMNS",
+      "action": "Drop unnecessary columns from borrowers: dob",
+      "impact": "Reduce table complexity and storage",
+      "priority": "MEDIUM"
+    }
+  ]
+}

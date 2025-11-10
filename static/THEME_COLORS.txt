@@ -1,0 +1,65 @@
+🌙 PROFESSIONAL DARK THEME - COLOR REFERENCE
+═══════════════════════════════════════════
+
+🎨 PRIMARY COLORS
+━━━━━━━━━━━━━━━━━━
+Indigo Blue    #6366f1  ███  Main brand color
+Light Indigo   #818cf8  ███  Hover states
+Deep Indigo    #4f46e5  ███  Gradients
+Cyan          #06b6d4  ███  Accent
+
+🎯 STATUS COLORS
+━━━━━━━━━━━━━━━━━━
+Success       #10b981  ███  Green glow
+Danger        #f43f5e  ███  Red alert
+Warning       #f59e0b  ███  Orange
+Info          #3b82f6  ███  Blue
+
+🌑 BACKGROUNDS
+━━━━━━━━━━━━━━━━━━
+Primary BG    #0f172a  ███  Darkest
+Secondary BG  #1e293b  ███  Cards
+Tertiary BG   #334155  ███  Inputs
+
+💡 TEXT COLORS
+━━━━━━━━━━━━━━━━━━
+Primary Text  #f1f5f9  ███  Brightest
+Secondary     #cbd5e1  ███  Body text
+Muted        #94a3b8  ███  Helper
+Dark         #64748b  ███  Placeholder
+
+✨ SPECIAL EFFECTS
+━━━━━━━━━━━━━━━━━━
+• Neon glow on hover
+• Gradient shadows
+• Glass morphism navbar
+• Shimmer button effect
+• Elevated cards
+• Custom scrollbar
+• Border glow
+
+🎭 VISUAL FEATURES
+━━━━━━━━━━━━━━━━━━
+✓ Dark professional theme
+✓ Eye-catching neon accents
+✓ Smooth animations
+✓ 3D depth effects
+✓ Glowing interactive elements
+✓ Color-coded status badges
+✓ Modern typography
+
+⚡ PERFORMANCE
+━━━━━━━━━━━━━━━━━━
+• CSS-only effects
+• Hardware accelerated
+• No heavy images
+• Optimized selectors
+• Fast loading
+
+🎯 HOW TO VIEW
+━━━━━━━━━━━━━━━━━━
+1. Open: http://127.0.0.1:5000
+2. Press: Ctrl+Shift+R (Hard Refresh)
+3. Enjoy the dark theme!
+
+═══════════════════════════════════════════

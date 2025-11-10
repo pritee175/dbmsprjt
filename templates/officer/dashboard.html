@@ -35,12 +35,9 @@
               <td>{{ '%.2f'|format(l.interest_rate) }}%</td>
               <td><span class="badge text-bg-info">{{ l.loan_type }}</span></td>
               <td class="text-end">
-                <form method="post" action="{{ url_for('officer.approve', loan_id=l.loan_id) }}" class="d-inline">
-                  <button class="btn btn-sm btn-success">Approve</button>
-                </form>
-                <form method="post" action="{{ url_for('officer.reject', loan_id=l.loan_id) }}" class="d-inline ms-1">
-                  <button class="btn btn-sm btn-outline-danger">Reject</button>
-                </form>
+                <a href="{{ url_for('officer.review', loan_id=l.loan_id) }}" class="btn btn-sm btn-primary">
+                  <i class="bi bi-eye"></i> Review
+                </a>
               </td>
             </tr>
             {% else %}

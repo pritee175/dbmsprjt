@@ -1,41 +1,102 @@
 {% extends 'base.html' %}
-{% block title %}Register{% endblock %}
+{% block title %}Open Account - SecureBank Pro{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-6 col-lg-5">
-    <div class="card">
-      <div class="card-body">
-        <h4 class="mb-3">Create Account</h4>
-        <form method="post">
-          <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input class="form-control" type="text" name="full_name" required>
+<div class="animate-fade-in">
+  <div class="row justify-content-center align-items-center">
+    <div class="col-md-11 col-lg-10 col-xl-9">
+      <div class="card shadow-banking">
+        <div class="row g-0">
+          <!-- Left Side - Banking Branding -->
+          <div class="col-md-5 d-none d-md-block gradient-success" style="border-radius: 1.5rem 0 0 1.5rem; position: relative; overflow: hidden; background-image: url('https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?q=80&w=1000&auto=format&fit=crop'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+            <div class="d-flex flex-column justify-content-center align-items-center h-100 text-white p-4 position-relative z-index-2" style="background: rgba(5, 150, 105, 0.85); backdrop-filter: blur(2px);">
+              <div class="text-center mb-4">
+                <i class="bi bi-bank" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.9;"></i>
+                <h2 class="fw-bold mb-3 text-center" style="font-family: 'Roboto', sans-serif;">Join SecureBank Pro</h2>
+                <p class="text-center mb-4" style="opacity: 0.9; font-size: 1.1rem;">Open your account today and access professional banking services.</p>
+              </div>
+              
+              <div class="w-100">
+                <div class="d-flex align-items-center mb-3 p-3 rounded" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                  <i class="bi bi-lightning-charge-fill me-3" style="font-size: 1.5rem;"></i>
+                  <div>
+                    <div class="fw-semibold">Instant Approval</div>
+                    <small style="opacity: 0.8;">Quick account setup</small>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center mb-3 p-3 rounded" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                  <i class="bi bi-shield-check me-3" style="font-size: 1.5rem;"></i>
+                  <div>
+                    <div class="fw-semibold">Bank-Grade Security</div>
+                    <small style="opacity: 0.8;">Your data is protected</small>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center p-3 rounded" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                  <i class="bi bi-headset me-3" style="font-size: 1.5rem;"></i>
+                  <div>
+                    <div class="fw-semibold">Expert Support</div>
+                    <small style="opacity: 0.8;">Professional assistance</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Background Pattern -->
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="opacity: 0.1; background-image: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"register-pattern\" width=\"25\" height=\"25\" patternUnits=\"userSpaceOnUse\"><rect x=\"0\" y=\"0\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"white\" stroke-width=\"0.5\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23register-pattern)\"/></svg>');"></div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input class="form-control" type="email" name="email" required>
+        
+        <!-- Right Side - Register Form -->
+        <div class="col-md-7">
+          <div class="card-body p-4">
+            <div class="text-center mb-4">
+              <i class="bi bi-person-vcard" style="font-size: 3rem; color: var(--success-color);"></i>
+              <h3 class="fw-bold mt-3">Create Account</h3>
+              <p class="text-muted">Fill in your details to get started</p>
+            </div>
+            
+            <form method="post">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label"><i class="bi bi-person me-2"></i>Full Name</label>
+                  <input class="form-control" type="text" name="full_name" placeholder="John Doe" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label"><i class="bi bi-telephone me-2"></i>Phone Number</label>
+                  <input class="form-control" type="tel" name="phone" pattern="[0-9]{10}" placeholder="9876543210" required>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-envelope me-2"></i>Email Address</label>
+                <input class="form-control" type="email" name="email" placeholder="your@email.com" required>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-briefcase me-2"></i>Register As</label>
+                <select class="form-select" name="role" required>
+                  <option value="BORROWER" selected>🏦 Borrower</option>
+                  <option value="LOAN_OFFICER">📋 Loan Officer</option>
+                  <option value="DISBURSEMENT_OFFICER">💰 Disbursement Officer</option>
+                  <option value="ACCOUNTANT">📊 Accountant</option>
+                </select>
+              </div>
+              
+              <div class="mb-4">
+                <label class="form-label"><i class="bi bi-lock me-2"></i>Password</label>
+                <input class="form-control" type="password" name="password" placeholder="Enter a strong password" required>
+              </div>
+              
+              <button class="btn btn-success btn-lg w-100 mb-3" type="submit">
+                <i class="bi bi-check-circle me-2"></i>Create Account
+              </button>
+            </form>
+            
+            <div class="text-center mt-3">
+              <p class="text-muted mb-2">Already have an account?</p>
+              <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+              </a>
+            </div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Phone Number</label>
-            <input class="form-control" type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit phone number" required>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Register As</label>
-            <select class="form-select" name="role" required>
-              <option value="BORROWER" selected>Borrower</option>
-              <option value="LOAN_OFFICER">Loan Officer</option>
-              <option value="DISBURSEMENT_OFFICER">Disbursement Officer</option>
-              <option value="ACCOUNTANT">Accountant</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input class="form-control" type="password" name="password" required>
-          </div>
-          <button class="btn btn-success w-100" type="submit">Register</button>
-        </form>
-        <div class="text-center mt-3">
-          <a href="{{ url_for('auth.login') }}">Back to login</a>
         </div>
       </div>
     </div>

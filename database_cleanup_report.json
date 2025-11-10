@@ -1,0 +1,70 @@
+{
+  "timestamp": "2025-11-03T19:31:00.290879",
+  "required_tables": [
+    "users",
+    "roles",
+    "borrowers",
+    "loans",
+    "loan_documents",
+    "repayment_schedule",
+    "repayments",
+    "penalties",
+    "ledger"
+  ],
+  "actual_tables": [
+    "borrowers",
+    "ledger",
+    "loan_documents",
+    "loans",
+    "penalties",
+    "repayment_schedule",
+    "repayments",
+    "roles",
+    "transaction_log",
+    "users",
+    "vw_transaction_stats"
+  ],
+  "unnecessary_tables": [
+    "transaction_log",
+    "vw_transaction_stats"
+  ],
+  "missing_tables": [],
+  "unnecessary_columns": {
+    "borrowers": [
+      "dob"
+    ]
+  },
+  "missing_columns": {},
+  "empty_tables": [
+    "penalties",
+    "repayments",
+    "transaction_log",
+    "vw_transaction_stats"
+  ],
+  "cleanup_recommendations": [
+    {
+      "type": "DROP_TABLES",
+      "action": "Drop unnecessary tables: transaction_log, vw_transaction_stats",
+      "impact": "Remove unused database objects",
+      "priority": "HIGH"
+    },
+    {
+      "type": "DROP_EMPTY_TABLES",
+      "action": "Drop empty unnecessary tables: transaction_log, vw_transaction_stats",
+      "impact": "Clean up empty unused tables",
+      "priority": "MEDIUM"
+    },
+    {
+      "type": "KEEP_EMPTY_REQUIRED",
+      "action": "Keep empty required tables: penalties, repayments",
+      "impact": "These are needed for application functionality",
+      "priority": "INFO"
+    },
+    {
+      "type": "DROP_COLUMNS",
+      "action": "Drop unnecessary columns from borrowers: dob",
+      "impact": "Reduce table complexity and storage",
+      "priority": "MEDIUM"
+    }
+  ]
+}

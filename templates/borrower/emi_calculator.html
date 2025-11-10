@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}EMI Calculator{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-calculator"></i> EMI Calculator</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Calculate your monthly loan repayment amount</p>
+                
+                <form id="emiForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Loan Amount (₹)</label>
+                            <input type="number" class="form-control" id="principal" value="100000" min="1000" step="1000" required>
+                            <small class="text-muted">Min: ₹1,000</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Interest Rate (% p.a.)</label>
+                            <input type="number" class="form-control" id="rate" value="10.5" min="1" max="30" step="0.1" required>
+                            <small class="text-muted">Annual rate</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Loan Tenure (Months)</label>
+                            <input type="number" class="form-control" id="tenure" value="12" min="1" max="360" required>
+                            <small class="text-muted">1-360 months</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Interest Type</label>
+                            <select class="form-select" id="interest_type">
+                                <option value="compound">Compound (Reducing Balance)</option>
+                                <option value="simple">Simple (Flat Rate)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        <i class="bi bi-calculator-fill"></i> Calculate EMI
+                    </button>
+                </form>
+                
+                <div id="results" class="mt-4" style="display: none;">
+                    <h5 class="mb-3">Calculation Results</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-primary text-white rounded">
+                                <small>Monthly EMI</small>
+                                <h3 class="mb-0">₹<span id="emi_amount">0</span></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-success text-white rounded">
+                                <small>Principal Amount</small>
+                                <h3 class="mb-0">₹<span id="principal_amount">0</span></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-warning text-white rounded">
+                                <small>Total Interest</small>
+                                <h3 class="mb-0">₹<span id="total_interest">0</span></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-info text-white rounded">
+                                <small>Total Amount</small>
+                                <h3 class="mb-0">₹<span id="total_amount">0</span></h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 p-3 bg-light rounded">
+                        <h6>Repayment Summary</h6>
+                        <ul class="mb-0">
+                            <li>You will pay <strong>₹<span id="summary_emi">0</span></strong> every month</li>
+                            <li>For <strong><span id="summary_tenure">0</span> months</strong></li>
+                            <li>Total repayable: <strong>₹<span id="summary_total">0</span></strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('emiForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const data = {
+        principal: parseFloat(document.getElementById('principal').value),
+        rate: parseFloat(document.getElementById('rate').value),
+        tenure: parseInt(document.getElementById('tenure').value),
+        interest_type: document.getElementById('interest_type').value
+    };
+    
+    fetch('{{ url_for("borrower.calculate_emi") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.error) {
+            alert('Error: ' + result.error);
+            return;
+        }
+        
+        document.getElementById('emi_amount').textContent = result.emi.toLocaleString('en-IN');
+        document.getElementById('principal_amount').textContent = result.principal.toLocaleString('en-IN');
+        document.getElementById('total_interest').textContent = result.total_interest.toLocaleString('en-IN');
+        document.getElementById('total_amount').textContent = result.total_amount.toLocaleString('en-IN');
+        
+        document.getElementById('summary_emi').textContent = result.emi.toLocaleString('en-IN');
+        document.getElementById('summary_tenure').textContent = data.tenure;
+        document.getElementById('summary_total').textContent = result.total_amount.toLocaleString('en-IN');
+        
+        document.getElementById('results').style.display = 'block';
+    })
+    .catch(error => {
+        alert('Error calculating EMI: ' + error);
+    });
+});
+</script>
+{% endblock %}

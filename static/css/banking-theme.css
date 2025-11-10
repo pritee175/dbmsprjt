@@ -1,0 +1,739 @@
+/* ==========================================
+   PROFESSIONAL BANKING WEBSITE THEME
+   Real-world banking UI/UX design
+   ========================================== */
+
+/* Import Professional Banking Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   BANKING COLOR PALETTE
+   ========================================== */
+:root {
+    /* Primary Banking Colors */
+    --bank-primary: #1e3a8a;        /* Deep Professional Blue */
+    --bank-primary-light: #3b82f6;  /* Lighter Blue */
+    --bank-primary-dark: #1e40af;   /* Darker Blue */
+    --bank-secondary: #059669;      /* Banking Green */
+    --bank-accent: #dc2626;         /* Alert Red */
+    --bank-gold: #f59e0b;          /* Premium Gold */
+    
+    /* Neutral Banking Colors */
+    --bank-white: #ffffff;
+    --bank-gray-50: #f9fafb;
+    --bank-gray-100: #f3f4f6;
+    --bank-gray-200: #e5e7eb;
+    --bank-gray-300: #d1d5db;
+    --bank-gray-400: #9ca3af;
+    --bank-gray-500: #6b7280;
+    --bank-gray-600: #4b5563;
+    --bank-gray-700: #374151;
+    --bank-gray-800: #1f2937;
+    --bank-gray-900: #111827;
+    
+    /* Status Colors */
+    --status-success: #10b981;
+    --status-warning: #f59e0b;
+    --status-error: #ef4444;
+    --status-info: #3b82f6;
+    --status-pending: #f97316;
+    
+    /* Background Colors */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --bg-dark: #0f172a;
+    
+    /* Text Colors */
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    
+    /* Shadows & Effects */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-banking: 0 25px 50px -12px rgba(30, 58, 138, 0.25);
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+}
+
+/* Dark Mode Banking Theme */
+[data-theme="dark"] {
+    /* Dark Banking Backgrounds */
+    --bg-primary: #0a0e1a;           /* Deep dark blue for main background */
+    --bg-secondary: #1a1f2e;         /* Darker card backgrounds */
+    --bg-tertiary: #252b3d;          /* Lighter elements */
+    --bg-dark: #0a0e1a;
+    
+    /* Dark Banking Colors */
+    --bank-primary: #4f8ff7;         /* Brighter blue for dark mode */
+    --bank-primary-light: #6ba3f8;   /* Lighter accent */
+    --bank-primary-dark: #3b7ce6;    /* Darker accent */
+    --bank-secondary: #22c55e;       /* Brighter green for dark mode */
+    --bank-white: #1a1f2e;
+    --bank-gray-50: #252b3d;
+    --bank-gray-100: #334155;
+    --bank-gray-200: #475569;
+    --bank-gray-300: #64748b;
+    
+    /* Dark Text Colors */
+    --text-primary: #f8fafc;         /* Almost white for high contrast */
+    --text-secondary: #cbd5e1;       /* Light gray for secondary text */
+    --text-muted: #94a3b8;           /* Muted text */
+    --text-light: #64748b;
+    
+    /* Dark Borders */
+    --border-color: rgba(71, 85, 105, 0.3);
+    --border-light: #334155;
+    --border-focus: #4f8ff7;
+    
+    /* Enhanced Dark Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.7);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.8);
+    --shadow-banking: 0 25px 50px -12px rgba(15, 23, 42, 0.8);
+    
+    /* Status Colors for Dark Mode */
+    --status-success: #22c55e;
+    --status-warning: #fbbf24;
+    --status-error: #f87171;
+    --status-info: #60a5fa;
+    --status-pending: #fb923c;
+}
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+/* Professional Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="body-pattern" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1" fill="currentColor" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23body-pattern)"/></svg>');
+    pointer-events: none;
+    z-index: -1;
+    color: var(--bank-primary);
+}
+
+/* Dark Mode Background */
+[data-theme="dark"] body::before {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dark-body-pattern" width="80" height="80" patternUnits="userSpaceOnUse"><circle cx="40" cy="40" r="0.8" fill="currentColor" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23dark-body-pattern)"/></svg>');
+    color: var(--bank-primary);
+}
+
+/* ==========================================
+   PROFESSIONAL BANKING NAVIGATION
+   ========================================== */
+.navbar {
+    background: var(--bank-white) !important;
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid var(--bank-gray-200);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-normal);
+}
+
+/* Dark Mode Navigation */
+[data-theme="dark"] .navbar {
+    background: rgba(26, 31, 46, 0.95) !important;
+    border-bottom: 1px solid var(--bank-gray-200);
+    backdrop-filter: blur(20px);
+}
+
+[data-theme="dark"] .navbar-brand {
+    color: var(--bank-primary) !important;
+}
+
+[data-theme="dark"] .navbar .nav-link {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .navbar .nav-link:hover {
+    background: var(--bank-gray-100);
+    color: var(--bank-primary) !important;
+}
+
+[data-theme="dark"] .navbar-text {
+    background: linear-gradient(135deg, var(--bank-primary), var(--bank-primary-light));
+}
+
+.navbar-brand {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--bank-primary) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.navbar-brand:hover {
+    color: var(--bank-primary-light) !important;
+    transform: translateY(-1px);
+}
+
+.navbar-brand i {
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--bank-primary), var(--bank-primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar .nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.25rem !important;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.navbar .nav-link:hover {
+    background: var(--bank-gray-50);
+    color: var(--bank-primary) !important;
+    transform: translateY(-1px);
+}
+
+.navbar .nav-link.active {
+    background: var(--bank-primary);
+    color: var(--bank-white) !important;
+}
+
+.navbar-text {
+    color: var(--bank-white) !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--bank-primary), var(--bank-primary-light));
+    border-radius: var(--radius-xl);
+    font-size: 0.875rem;
+    box-shadow: var(--shadow-md);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: var(--bank-gray-100);
+    border: 2px solid var(--bank-gray-200);
+    border-radius: var(--radius-xl);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.theme-toggle:hover {
+    background: var(--bank-primary);
+    border-color: var(--bank-primary);
+    color: var(--bank-white);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================================
+   MAIN CONTAINER & LAYOUT
+   ========================================== */
+main.container {
+    background: transparent;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* ==========================================
+   PROFESSIONAL CARDS
+   ========================================== */
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--bank-gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-banking);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--bank-gray-50), var(--bank-white));
+    border-bottom: 1px solid var(--bank-gray-200);
+    padding: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Dark Mode Cards */
+[data-theme="dark"] .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--bank-gray-200);
+    box-shadow: var(--shadow-lg);
+}
+
+[data-theme="dark"] .card:hover {
+    box-shadow: var(--shadow-banking);
+    border-color: var(--bank-primary);
+}
+
+[data-theme="dark"] .card-header {
+    background: linear-gradient(135deg, var(--bank-gray-100), var(--bg-tertiary));
+    border-bottom: 1px solid var(--bank-gray-200);
+    color: var(--text-primary);
+}
+
+/* Banking Hero Sections */
+.banking-hero {
+    background: linear-gradient(135deg, var(--bank-primary) 0%, var(--bank-primary-light) 100%);
+    border-radius: var(--radius-2xl);
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    color: var(--bank-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.banking-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="banking-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23banking-grid)"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="banking-dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="2" fill="white" opacity="0.05"/></pattern></defs><rect width="200" height="200" fill="url(%23banking-dots)"/></svg>');
+    opacity: 0.3;
+}
+
+/* Dark Mode Banking Hero */
+[data-theme="dark"] .banking-hero {
+    background: linear-gradient(135deg, var(--bank-primary) 0%, var(--bank-primary-dark) 100%);
+    box-shadow: var(--shadow-banking);
+}
+
+[data-theme="dark"] .banking-hero::before {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dark-banking-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="white" stroke-width="0.3" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dark-banking-grid)"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="dark-banking-dots" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1.5" fill="white" opacity="0.08"/></pattern></defs><rect width="200" height="200" fill="url(%23dark-banking-dots)"/></svg>');
+    opacity: 0.4;
+}
+
+.banking-hero h1, .banking-hero h2 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.banking-hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================
+   PROFESSIONAL BUTTONS
+   ========================================== */
+.btn {
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--bank-primary), var(--bank-primary-light));
+    color: var(--bank-white);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--bank-primary-dark), var(--bank-primary));
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+    color: var(--bank-white);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--bank-secondary), #10b981);
+    color: var(--bank-white);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #047857, var(--bank-secondary));
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+    color: var(--bank-white);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    color: var(--bank-primary);
+    border: 2px solid var(--bank-primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--bank-primary);
+    color: var(--bank-white);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: var(--radius-xl);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: var(--radius-md);
+}
+
+/* ==========================================
+   PROFESSIONAL FORMS
+   ========================================== */
+.form-control {
+    background: var(--bg-secondary);
+    border: 2px solid var(--bank-gray-200);
+    border-radius: var(--radius-lg);
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+    color: var(--text-primary);
+}
+
+.form-control:focus {
+    border-color: var(--bank-primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    outline: none;
+    background: var(--bank-white);
+}
+
+/* Dark Mode Forms */
+[data-theme="dark"] .form-control {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--bank-gray-200);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-control:focus {
+    border-color: var(--bank-primary);
+    box-shadow: 0 0 0 3px rgba(79, 143, 247, 0.2);
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .form-select {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--bank-gray-200);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-select:focus {
+    border-color: var(--bank-primary);
+    box-shadow: 0 0 0 3px rgba(79, 143, 247, 0.2);
+}
+
+.form-control-lg {
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    border-radius: var(--radius-xl);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-select {
+    background: var(--bg-secondary);
+    border: 2px solid var(--bank-gray-200);
+    border-radius: var(--radius-lg);
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+    color: var(--text-primary);
+}
+
+.form-select:focus {
+    border-color: var(--bank-primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    outline: none;
+}
+
+/* ==========================================
+   PROFESSIONAL TABLES
+   ========================================== */
+.table {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table thead th {
+    background: var(--bank-gray-50);
+    border-bottom: 2px solid var(--bank-gray-200);
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 1rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--bank-gray-100);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.table tbody tr:hover {
+    background: var(--bank-gray-50);
+}
+
+/* Dark Mode Tables */
+[data-theme="dark"] .table {
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .table thead th {
+    background: var(--bg-tertiary);
+    border-bottom: 2px solid var(--bank-gray-200);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .table tbody td {
+    border-bottom: 1px solid var(--bank-gray-200);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .table tbody tr:hover {
+    background: var(--bg-tertiary);
+}
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.badge-success {
+    background: var(--status-success);
+    color: var(--bank-white);
+}
+
+.badge-warning {
+    background: var(--status-warning);
+    color: var(--bank-white);
+}
+
+.badge-danger {
+    background: var(--status-error);
+    color: var(--bank-white);
+}
+
+.badge-info {
+    background: var(--status-info);
+    color: var(--bank-white);
+}
+
+.badge-pending {
+    background: var(--status-pending);
+    color: var(--bank-white);
+}
+
+/* ==========================================
+   ALERTS & NOTIFICATIONS
+   ========================================== */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-lg);
+    border: none;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--status-success);
+    border-left: 4px solid var(--status-success);
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--status-warning);
+    border-left: 4px solid var(--status-warning);
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--status-error);
+    border-left: 4px solid var(--status-error);
+}
+
+.alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--status-info);
+    border-left: 4px solid var(--status-info);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+@media (max-width: 768px) {
+    .banking-hero {
+        padding: 2rem 1.5rem;
+        text-align: center;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    main.container {
+        padding: 1rem;
+    }
+}
+
+/* ==========================================
+   UTILITY CLASSES
+   ========================================== */
+.text-banking-primary { color: var(--bank-primary) !important; }
+.text-banking-secondary { color: var(--bank-secondary) !important; }
+.bg-banking-primary { background: var(--bank-primary) !important; }
+.bg-banking-secondary { background: var(--bank-secondary) !important; }
+.border-banking-primary { border-color: var(--bank-primary) !important; }
+
+.shadow-banking { box-shadow: var(--shadow-banking) !important; }
+.rounded-banking { border-radius: var(--radius-xl) !important; }
+
+.gradient-primary {
+    background: linear-gradient(135deg, var(--bank-primary), var(--bank-primary-light)) !important;
+}
+
+.gradient-success {
+    background: linear-gradient(135deg, var(--bank-secondary), #10b981) !important;
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

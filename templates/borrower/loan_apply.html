@@ -1,45 +1,135 @@
 {% extends 'base.html' %}
-{% block title %}Apply for Loan{% endblock %}
+{% block title %}Apply for Loan - SecureBank Pro{% endblock %}
 {% block content %}
-<div class="rounded-3 overflow-hidden mb-4" style="background:url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;">
-  <div class="p-4" style="backdrop-filter: blur(2px); background: rgba(0,0,0,0.35);">
-    <h4 class="text-white mb-0">New Loan Application</h4>
-    <div class="text-white-50">Provide details and upload required documents</div>
+<div class="animate-fade-in">
+  <!-- Professional Banking Header -->
+  <div class="banking-hero mb-4">
+    <div class="text-center">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+        <i class="bi bi-file-earmark-text" style="font-size: 2.5rem;"></i>
+      </div>
+      <h1 class="mb-2" style="font-family: 'Roboto', sans-serif;">Loan Application</h1>
+      <p class="mb-0" style="opacity: 0.9; font-size: 1.1rem;">Apply for your loan with our streamlined digital process</p>
+    </div>
   </div>
-</div>
 
 <div class="row justify-content-center">
   <div class="col-md-10 col-lg-8">
-    <div class="card shadow-sm">
-      <div class="card-body">
+    <div class="card shadow-lg">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Loan Application Form</h5>
+      </div>
+      <div class="card-body p-4">
         <form method="post" enctype="multipart/form-data">
-          <div class="mb-3">
-            <label class="form-label">Amount</label>
-            <input class="form-control" type="number" step="0.01" min="0" name="amount" required>
+          <div class="row">
+            <!-- Loan Amount -->
+            <div class="col-md-6 mb-4">
+              <label class="form-label">
+                <i class="bi bi-cash-stack me-2"></i>Loan Amount (₹)
+              </label>
+              <input class="form-control form-control-lg" type="number" step="0.01" min="1000" name="amount" placeholder="e.g., 100000" required>
+              <div class="form-text">Minimum: ₹1,000</div>
+            </div>
+            
+            <!-- Loan Term -->
+            <div class="col-md-6 mb-4">
+              <label class="form-label">
+                <i class="bi bi-calendar3 me-2"></i>Loan Term (Months)
+              </label>
+              <input class="form-control form-control-lg" type="number" min="1" max="360" name="term_months" placeholder="e.g., 12" required>
+              <div class="form-text">1 to 360 months (30 years)</div>
+            </div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Term (months)</label>
-            <input class="form-control" type="number" min="1" name="term_months" required>
+          
+          <div class="row">
+            <!-- Interest Rate -->
+            <div class="col-md-6 mb-4">
+              <label class="form-label">
+                <i class="bi bi-percent me-2"></i>Interest Rate (%)
+              </label>
+              <input class="form-control form-control-lg" type="number" step="0.01" min="0" max="30" name="interest_rate" placeholder="e.g., 8.5" required>
+              <div class="form-text">Annual interest rate</div>
+            </div>
+            
+            <!-- Interest Type -->
+            <div class="col-md-6 mb-4">
+              <label class="form-label">
+                <i class="bi bi-graph-up me-2"></i>Interest Type
+              </label>
+              <select class="form-select form-select-lg" name="interest_type" required>
+                <option value="SIMPLE" selected>📊 Simple Interest (Flat Rate)</option>
+                <option value="COMPOUND">📈 Compound Interest (Reducing Balance)</option>
+              </select>
+              <div class="form-text">Choose your interest calculation method</div>
+            </div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Interest Rate (%)</label>
-            <input class="form-control" type="number" step="0.01" min="0" name="interest_rate" required>
+          
+          <!-- Documents Upload -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="bi bi-paperclip me-2"></i>Upload Supporting Documents
+            </label>
+            <div class="input-group">
+              <input class="form-control" type="file" name="documents" accept=".pdf,image/*" multiple>
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle me-1"></i>
+              Accepted formats: PDF, JPG, PNG. Maximum total size: 16MB
+            </div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Interest Type</label>
-            <select class="form-select" name="interest_type" required>
-              <option value="SIMPLE">Simple (Flat)</option>
-              <option value="COMPOUND">Compound (Reducing)</option>
-            </select>
+          
+          <!-- Info Box -->
+          <div class="alert alert-info" role="alert">
+            <i class="bi bi-lightbulb me-2"></i>
+            <strong>Tip:</strong> Make sure all information is accurate. Your application will be reviewed by our loan officers within 24-48 hours.
           </div>
-          <div class="mb-3">
-            <label class="form-label">Upload Documents</label>
-            <input class="form-control" type="file" name="documents" accept=".pdf,image/*" multiple>
-            <div class="form-text">Accepted: PDF, JPG, PNG. Max total 16MB.</div>
+          
+          <!-- Action Buttons -->
+          <div class="d-flex gap-2 justify-content-end mt-4">
+            <a href="{{ url_for('borrower.dashboard') }}" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-x-circle me-2"></i>Cancel
+            </a>
+            <button class="btn btn-success btn-lg" type="submit">
+              <i class="bi bi-check-circle me-2"></i>Submit Application
+            </button>
           </div>
-          <button class="btn btn-success" type="submit">Submit</button>
-          <a href="{{ url_for('borrower.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
         </form>
+      </div>
+    </div>
+    
+    <!-- Help Section -->
+    <div class="card mt-4">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="bi bi-question-circle me-2"></i>Need Help?</h6>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="d-flex align-items-start">
+              <i class="bi bi-calculator text-primary me-2" style="font-size: 1.5rem;"></i>
+              <div>
+                <strong>Calculate EMI</strong>
+                <p class="text-muted small mb-0">Use our EMI calculator to estimate your monthly payments</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-start">
+              <i class="bi bi-file-earmark-text text-success me-2" style="font-size: 1.5rem;"></i>
+              <div>
+                <strong>Required Documents</strong>
+                <p class="text-muted small mb-0">ID proof, address proof, income statements</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-start">
+              <i class="bi bi-headset text-info me-2" style="font-size: 1.5rem;"></i>
+              <div>
+                <strong>Customer Support</strong>
+                <p class="text-muted small mb-0">Available 24/7 to assist you</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

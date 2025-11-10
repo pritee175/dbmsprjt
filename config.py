@@ -10,7 +10,7 @@ def get_db_config() -> dict:
     return {
         'host': os.getenv('DB_HOST', 'localhost'),
         'user': os.getenv('DB_USER', 'root'),
-        'password': os.getenv('DB_PASSWORD', 'root@123'),
+        'password': os.getenv('DB_PASSWORD', 'karpe2005'),
         'database': os.getenv('DB_NAME', 'loan_management'),
         'pool_name': os.getenv('DB_POOL_NAME', 'loan_pool'),
         'pool_size': int(os.getenv('DB_POOL_SIZE', '10')),

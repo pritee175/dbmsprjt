@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-11-03T19:33:51.196729",
+  "operations": [
+    {
+      "operation": "Drop transaction_log table",
+      "status": "SUCCESS",
+      "sql": "DROP TABLE IF EXISTS transaction_log"
+    },
+    {
+      "operation": "Drop vw_transaction_stats view",
+      "status": "SUCCESS",
+      "sql": "DROP VIEW IF EXISTS vw_transaction_stats"
+    },
+    {
+      "operation": "Drop dob column from borrowers",
+      "status": "FAILED",
+      "error": "1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IF EXISTS dob' at line 1",
+      "sql": "ALTER TABLE borrowers DROP COLUMN IF EXISTS dob"
+    }
+  ],
+  "success_count": 2,
+  "failure_count": 1
+}

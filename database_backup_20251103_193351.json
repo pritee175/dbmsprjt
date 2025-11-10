@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-11-03T19:33:51.051701",
+  "backed_up_tables": {
+    "transaction_log": {
+      "create_statement": "CREATE TABLE `transaction_log` (\n  `transaction_id` int NOT NULL AUTO_INCREMENT,\n  `transaction_type` enum('LOAN_APPLY','LOAN_APPROVE','LOAN_REJECT','DISBURSEMENT','REPAYMENT','PENALTY','LOAN_CLOSE','SCHEDULE_GENERATE') NOT NULL,\n  `reference_id` int DEFAULT NULL COMMENT 'Reference to loan_id or other entity',\n  `user_id` int DEFAULT NULL COMMENT 'User who performed the action',\n  `amount` decimal(12,2) DEFAULT NULL COMMENT 'Transaction amount if applicable',\n  `status` enum('PENDING','SUCCESS','FAILED','ROLLED_BACK') DEFAULT 'PENDING',\n  `started_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,\n  `completed_at` timestamp NULL DEFAULT NULL,\n  `duration_ms` int DEFAULT NULL COMMENT 'Duration in milliseconds',\n  `description` text,\n  `error_message` text,\n  `old_values` json DEFAULT NULL COMMENT 'Previous state for rollback',\n  `new_values` json DEFAULT NULL COMMENT 'New state after transaction',\n  `ip_address` varchar(45) DEFAULT NULL,\n  `user_agent` text,\n  PRIMARY KEY (`transaction_id`),\n  KEY `idx_type` (`transaction_type`),\n  KEY `idx_status` (`status`),\n  KEY `idx_user` (`user_id`),\n  KEY `idx_reference` (`reference_id`),\n  KEY `idx_started` (`started_at`),\n  CONSTRAINT `transaction_log_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "row_count": 0,
+      "data": []
+    },
+    "vw_transaction_stats": {
+      "create_statement": "CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_transaction_stats` AS select `transaction_log`.`transaction_type` AS `transaction_type`,`transaction_log`.`status` AS `status`,count(0) AS `total_count`,sum(`transaction_log`.`amount`) AS `total_amount`,avg(`transaction_log`.`duration_ms`) AS `avg_duration_ms`,min(`transaction_log`.`started_at`) AS `first_transaction`,max(`transaction_log`.`started_at`) AS `last_transaction` from `transaction_log` group by `transaction_log`.`transaction_type`,`transaction_log`.`status`",
+      "row_count": 0,
+      "data": []
+    }
+  },
+  "backup_status": "SUCCESS"
+}
